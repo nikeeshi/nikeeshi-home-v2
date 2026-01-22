@@ -12,7 +12,11 @@ const ThemeImage = (props: Props) => {
 
   return (
     <>
-      <Image {...rest} src={srcLight} className="imgLight" />
+      <Image
+        {...rest}
+        src={srcLight}
+        className="imgLight"
+      />
       <Image {...rest} src={srcDark} className="imgDark" />
     </>
   );
@@ -33,7 +37,8 @@ export default function Home() {
         />
         <ol>
           <li>
-            Get started by editing <code>apps/docs/app/page.tsx</code>
+            Get started by editing{" "}
+            <code>apps/docs/app/page.tsx</code>
           </li>
           <li>Save and see your changes instantly.</li>
         </ol>
