@@ -30,7 +30,7 @@ export function StarSvg({
       .map((i) =>
         i % 2 == 0
           ? rt(r, (i / 5) * Math.PI)
-          : rt(r * (2 - PHI), (i / 5) * Math.PI)
+          : rt(r * (2 - PHI), (i / 5) * Math.PI),
       )
       .map(([x, y]) => x.toFixed(2) + "," + y.toFixed(2));
     return arr.join(" ");

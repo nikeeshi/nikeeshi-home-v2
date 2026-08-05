@@ -16,7 +16,7 @@ export const calcPrice = (
     bressed?: boolean;
     cursed?: boolean;
     volume?: number;
-  } = {}
+  } = {},
 ): number | null => {
   const item = priceList[id];
   if (item.price == null) {
@@ -26,11 +26,11 @@ export const calcPrice = (
     priceType === "買値"
       ? item.price
       : Object.hasOwn(item, "sellingPrice")
-      ? (item as ItemWithSellingPrice).sellingPrice
-      : item.price * 0.4;
+        ? (item as ItemWithSellingPrice).sellingPrice
+        : item.price * 0.4;
   return Math.floor(
     (price + volume * (priceType === "買値" ? 100 : 40)) *
       (bressed ? 2 : 1) *
-      (cursed ? 0.87 : 1)
+      (cursed ? 0.87 : 1),
   );
 };

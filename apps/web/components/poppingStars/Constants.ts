@@ -6,5 +6,5 @@ export const SCREEN_RECT = new Rectangle(
   0,
   0,
   SCREEN_SIZE.width,
-  SCREEN_SIZE.height
+  SCREEN_SIZE.height,
 );

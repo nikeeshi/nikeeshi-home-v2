@@ -22,7 +22,7 @@ export class StarView {
   constructor(
     readonly star: Star,
     readonly app: Application,
-    readonly onClick: () => void
+    readonly onClick: () => void,
   ) {
     const size = 15;
     this.container = new Container();
@@ -44,7 +44,7 @@ export class StarView {
   update() {
     this.container.hitArea = new Snake(
       [this.star.pos, this.prevPos],
-      20
+      20,
     );
     this.g.position = this.star.pos;
     this.rotate += this.rotateV * DELTA_TIME;

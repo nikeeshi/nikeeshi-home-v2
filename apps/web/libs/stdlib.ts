@@ -1,4 +1,4 @@
-function* repGn(x: number, y: number=0) {
+function* repGn(x: number, y: number = 0) {
   if (x > y) for (let i = y; i < x; i++) yield i;
   else for (let i = x; i < y; i++) yield i;
 }

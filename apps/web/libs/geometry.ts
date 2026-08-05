@@ -6,13 +6,13 @@ export namespace Range {
   export function of<T>(min: T, max: T) {
     assert(
       min <= max,
-      `max(${max}) should be larger than or equal min(${min}).`
+      `max(${max}) should be larger than or equal min(${min}).`,
     );
     return memberlize(
       { min, max },
       {
         contains,
-      }
+      },
     );
   }
   export function contains<T>(range: Range<T>, v: T) {
@@ -38,7 +38,7 @@ export namespace Vec2 {
         magnitude,
         normalize,
         limitMagnitude,
-      }
+      },
     );
   }
   export function fromPolar(r: number, t: number) {
@@ -62,7 +62,7 @@ export namespace Vec2 {
   export function rotate({ x, y }: Vec2, theta: number) {
     return of(
       x * Math.cos(theta) - y * Math.sin(theta),
-      x * Math.sin(theta) + y * Math.cos(theta)
+      x * Math.sin(theta) + y * Math.cos(theta),
     );
   }
   export function normal({ x, y }: Vec2) {
@@ -80,19 +80,19 @@ export namespace Vec2 {
     const mag = magnitude(v);
     assert(
       mag !== 0,
-      `v(${v.x},${v.y}) cannot be normalized.`
+      `v(${v.x},${v.y}) cannot be normalized.`,
     );
     return mul(v, 1 / mag);
   }
   export function limitMagnitude(
     v: Vec2,
-    magRange: Range<number>
+    magRange: Range<number>,
   ) {
     const mag = magnitude(v);
     const targetMag = Range.limit(magRange, mag);
     assert(
       mag == 0 || targetMag != 0,
-      `Zero vector cannot scale to magnitude=${targetMag}`
+      `Zero vector cannot scale to magnitude=${targetMag}`,
     );
     const scale =
       mag == 0 && targetMag == 0 ? 0 : targetMag / mag;

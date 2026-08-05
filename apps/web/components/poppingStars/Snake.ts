@@ -10,12 +10,12 @@ export class Snake {
       x: number;
       y: number;
     }[],
-    readonly radius: number
+    readonly radius: number,
   ) {}
   contains(x: number, y: number) {
     if (
       this.centers.some((c) =>
-        new Circle(c.x, c.y, this.radius).contains(x, y)
+        new Circle(c.x, c.y, this.radius).contains(x, y),
       )
     )
       return true;
@@ -29,10 +29,10 @@ export class Snake {
         const AP = sub(P, A);
         return (
           Range.of(0, 1).contains(
-            dot(AP, AB) / sq(AB.magnitude())
+            dot(AP, AB) / sq(AB.magnitude()),
           ) &&
           Range.of(-this.radius, this.radius).contains(
-            dot(AP, normal)
+            dot(AP, normal),
           )
         );
       });

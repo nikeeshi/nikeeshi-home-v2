@@ -17,7 +17,7 @@ export const Game = (app: Application) => {
   function registerStar(star: Star) {
     stars.set(star.entityId, star);
     const starView = new StarView(star, app, () =>
-      onClickStar(star.entityId)
+      onClickStar(star.entityId),
     );
     starViews.set(star.entityId, starView);
   }
@@ -35,7 +35,7 @@ export const Game = (app: Application) => {
           new Star({
             generation: gen + 1,
             posIt,
-          })
+          }),
       )
       .forEach((star) => {
         registerStar(star);
@@ -58,8 +58,8 @@ export const Game = (app: Application) => {
             new Star({
               generation: 0,
               posIt: Level.title(),
-            })
-          )
+            }),
+          ),
         );
       }
     }

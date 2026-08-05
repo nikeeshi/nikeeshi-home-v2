@@ -47,14 +47,14 @@ export const StopAndGo = function* ({
     const scale =
       Math.pow(
         Math.abs(t - sweatTime) / sweatTime,
-        exponent
+        exponent,
       ) *
         Math.sign(t - sweatTime) +
       1;
     const normalizedDirection = Vec2.normalize(direction);
     pos = Vec2.add(
       initialPos,
-      Vec2.mul(normalizedDirection, distance * scale)
+      Vec2.mul(normalizedDirection, distance * scale),
     );
     if (!SCREEN_RECT.contains(pos.x, pos.y)) return;
     yield pos;

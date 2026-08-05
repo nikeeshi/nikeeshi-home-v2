@@ -30,7 +30,7 @@ export namespace Level {
         initialPos: pos,
         v: Vec2.fromPolar(
           initialV,
-          DEG_TO_RAD * (-90 - 30)
+          DEG_TO_RAD * (-90 - 30),
         ),
         a: g,
       }),
@@ -38,7 +38,7 @@ export namespace Level {
         initialPos: pos,
         v: Vec2.fromPolar(
           initialV,
-          DEG_TO_RAD * (-90 + 30)
+          DEG_TO_RAD * (-90 + 30),
         ),
         a: g,
       }),

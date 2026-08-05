@@ -53,7 +53,7 @@ export const formatName = (
     bressed?: boolean;
     cursed?: boolean;
     volume?: number | null;
-  }
+  },
 ) => {
   if (name == null)
     return <UnknownStyle>？？？</UnknownStyle>;
@@ -72,7 +72,7 @@ export const formatPrice = (amount: number | null) => {
 export type Order = "アイテム" | "値段昇順" | "値段降順";
 
 export const nonNegativeIntegers = (
-  length: number
+  length: number,
 ): number[] => {
   const ret = new Array(length);
   for (let i = 0; i < length; i++) {
@@ -102,10 +102,10 @@ export const AdditionalOptions = styled.div`
 `;
 export const getPriceList = (
   category: Category,
-  itemVisibility: boolean[]
+  itemVisibility: boolean[],
 ): Item[] => {
   return PRICES[category].map((item, id) =>
-    itemVisibility[id] ? item : UNKNOWN_ITEM
+    itemVisibility[id] ? item : UNKNOWN_ITEM,
   );
 };
 const getVolumnName = (category: "杖" | "お香" | "壺") => {
@@ -132,32 +132,32 @@ export const ViewModePriceTable = ({
     order === "アイテム"
       ? nonNegativeIntegers(priceList.length)
       : order === "値段昇順"
-      ? nonNegativeIntegers(priceList.length).sort(
-          (a, b) =>
-            (priceList[a].price ?? Infinity) -
-            (priceList[b].price ?? Infinity)
-        )
-      : nonNegativeIntegers(priceList.length).sort(
-          (a, b) =>
-            (priceList[b].price ?? -Infinity) -
-            (priceList[a].price ?? -Infinity)
-        );
+        ? nonNegativeIntegers(priceList.length).sort(
+            (a, b) =>
+              (priceList[a].price ?? Infinity) -
+              (priceList[b].price ?? Infinity),
+          )
+        : nonNegativeIntegers(priceList.length).sort(
+            (a, b) =>
+              (priceList[b].price ?? -Infinity) -
+              (priceList[a].price ?? -Infinity),
+          );
   const numOfPages = Math.ceil(items.length / 13);
   const handleAmountHeaderClick = () => {
     setOrder(
-      order === "値段昇順" ? "値段降順" : "値段昇順"
+      order === "値段昇順" ? "値段降順" : "値段昇順",
     );
   };
   const canBeBressed = ["草", "巻物"].includes(category);
   const canBeCursed = true;
   const canHaveVolume = ["杖", "お香", "壺"].includes(
-    category
+    category,
   );
   const maxVolume = !canHaveVolume
     ? null
     : category === "杖"
-    ? 7
-    : 6;
+      ? 7
+      : 6;
   const [bressed, setBressed] = useState(false);
   const [cursed, setCursed] = useState(false);
   const [volume, setVolume] = useState<number | undefined>(
@@ -214,7 +214,7 @@ export const ViewModePriceTable = ({
             const start = pageIndex * 13;
             const end = Math.min(
               (pageIndex + 1) * 13,
-              items.length
+              items.length,
             );
             return (
               <Fragment key={pageIndex}>
@@ -256,7 +256,7 @@ export const ViewModePriceTable = ({
                             bressed,
                             cursed,
                             volume,
-                          })
+                          }),
                         )}
                       </AmountCell>
                       <AmountCell>
@@ -265,7 +265,7 @@ export const ViewModePriceTable = ({
                             bressed,
                             cursed,
                             volume,
-                          })
+                          }),
                         )}
                       </AmountCell>
                     </Row>
@@ -273,7 +273,7 @@ export const ViewModePriceTable = ({
                 })}
               </Fragment>
             );
-          }
+          },
         )}
       </HorizontalScroll>
       <Left style={{ marginTop: 8 }}>

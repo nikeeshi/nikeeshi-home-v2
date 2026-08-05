@@ -17,14 +17,14 @@ const Option = styled.button<{
     props.selected
       ? "white"
       : props.disabled
-      ? "darkgray"
-      : "black"};
+        ? "darkgray"
+        : "black"};
   border: ${(props) =>
     props.selected
       ? "solid 1px dimgray"
       : props.disabled
-      ? "solid 1px lightgray"
-      : "solid 1px dimgray"};
+        ? "solid 1px lightgray"
+        : "solid 1px dimgray"};
   background-color: ${(props) =>
     props.selected ? "dimgray" : "white"};
 `;
@@ -46,7 +46,7 @@ export const OrderSelector = ({
     <Option
       onClick={() =>
         setOrder(
-          order !== "値段昇順" ? "値段昇順" : "値段降順"
+          order !== "値段昇順" ? "値段昇順" : "値段降順",
         )
       }
       selected={order !== "アイテム"}

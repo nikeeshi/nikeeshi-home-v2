@@ -46,7 +46,7 @@ export const HorizontalScroll = ({
         const scrollLeft = element.scrollLeft;
         const scrollWidth = element.scrollWidth;
         const newPageIndex = Math.round(
-          (scrollLeft * pageSize) / scrollWidth
+          (scrollLeft * pageSize) / scrollWidth,
         );
         if (lastPageIndex.current !== newPageIndex) {
           onPageChanged(newPageIndex);
@@ -65,7 +65,7 @@ export const HorizontalScroll = ({
     const scrollLeft = element.scrollLeft;
     const scrollWidth = element.scrollWidth;
     const actualPageIndex = Math.round(
-      (scrollLeft * pageSize) / scrollWidth
+      (scrollLeft * pageSize) / scrollWidth,
     );
     if (actualPageIndex !== pageIndex)
       element.scrollTo({
