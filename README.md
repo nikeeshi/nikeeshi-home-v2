@@ -16,11 +16,11 @@ packages/
 └── typescript-config/      tsconfig
 ```
 
-| ルート | 内容 |
-|---|---|
-| `/` | トップページ |
+| ルート                 | 内容                 |
+| ---------------------- | -------------------- |
+| `/`                    | トップページ         |
 | `/gamehelpers/shiren6` | 風来のシレン6 識別帳 |
-| `/game/poppingStars` | Poppin' Stars（没） |
+| `/game/poppingStars`   | Poppin' Stars（没）  |
 
 ## 開発
 
@@ -47,10 +47,10 @@ pnpm exec turbo build --filter=web
 
 ## ドキュメント
 
-| ファイル | 内容 |
-|---|---|
+| ファイル                                               | 内容                                                                           |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------ |
 | [`docs/migration-report.md`](docs/migration-report.md) | v1 のデプロイが落ちていた原因の調査結果、v2 への移植内容、既知の問題、残タスク |
-| [`docs/deploy-proposal.md`](docs/deploy-proposal.md) | Vercel の設定手順（未適用）と GitHub Actions CI の提案 |
+| [`docs/deploy-proposal.md`](docs/deploy-proposal.md)   | Vercel の設定手順（未適用）と GitHub Actions CI の提案                         |
 
 ## デプロイ
 

@@ -34,26 +34,26 @@ nikeeshi-home-v2/
 
 Vercel の Project Settings → General で以下を設定します。
 
-| 項目 | 設定値 | 補足 |
-|---|---|---|
-| Framework Preset | **Next.js** | |
-| Root Directory | **`apps/web`** | 設定時に表示される **「Include files outside of the Root Directory」を ON** にすること。OFF だと `packages/*` が参照できずビルドが落ちます |
-| Build Command | 空欄（自動検出に任せる） | Root Directory を `apps/web` にすると Vercel が Turborepo を検出し `turbo run build --filter=web...` 相当を実行します |
-| Install Command | 空欄（自動検出に任せる） | `pnpm-lock.yaml` があるので pnpm が自動選択され、`--frozen-lockfile` 付きで実行されます |
-| Output Directory | 空欄 | Next.js プリセットが `.next` を認識します |
-| Node.js Version | **22.x** | Next 16 は 20.9.0 以上が必須。ルート `package.json` の `engines.node` も `>=20.9.0` に修正済み |
+| 項目             | 設定値                   | 補足                                                                                                                                       |
+| ---------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Framework Preset | **Next.js**              |                                                                                                                                            |
+| Root Directory   | **`apps/web`**           | 設定時に表示される **「Include files outside of the Root Directory」を ON** にすること。OFF だと `packages/*` が参照できずビルドが落ちます |
+| Build Command    | 空欄（自動検出に任せる） | Root Directory を `apps/web` にすると Vercel が Turborepo を検出し `turbo run build --filter=web...` 相当を実行します                      |
+| Install Command  | 空欄（自動検出に任せる） | `pnpm-lock.yaml` があるので pnpm が自動選択され、`--frozen-lockfile` 付きで実行されます                                                    |
+| Output Directory | 空欄                     | Next.js プリセットが `.next` を認識します                                                                                                  |
+| Node.js Version  | **22.x**                 | Next 16 は 20.9.0 以上が必須。ルート `package.json` の `engines.node` も `>=20.9.0` に修正済み                                             |
 
 ### 1-3. うまくいかない場合の代替設定
 
 Root Directory の自動検出で問題が出たら、Root Directory を**リポジトリルート（空欄）**にして
 以下を明示指定する方法もあります。
 
-| 項目 | 設定値 |
-|---|---|
-| Root Directory | 空欄（リポジトリルート） |
-| Build Command | `pnpm turbo run build --filter=web` |
-| Install Command | `pnpm install --frozen-lockfile` |
-| Output Directory | `apps/web/.next` |
+| 項目             | 設定値                              |
+| ---------------- | ----------------------------------- |
+| Root Directory   | 空欄（リポジトリルート）            |
+| Build Command    | `pnpm turbo run build --filter=web` |
+| Install Command  | `pnpm install --frozen-lockfile`    |
+| Output Directory | `apps/web/.next`                    |
 
 こちらのほうが挙動が読みやすい反面、Vercel の Next.js 最適化（ISR やイメージ最適化の自動配線）が
 効きにくいことがあります。まずは 1-2 を試すことを推奨します。

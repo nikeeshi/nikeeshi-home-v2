@@ -21,10 +21,10 @@ v1 を実際に Linux 上でビルドして再現させました。**阻害要�
 Module not found: Can't resolve './component/Table'
 ```
 
-| | |
-|---|---|
-| 該当箇所 | `apps/web/app/gamehelpers/nightreign/page.tsx:4` |
-| 記述 | `import { Table } from "./component/Table";` |
+|            |                                                                         |
+| ---------- | ----------------------------------------------------------------------- |
+| 該当箇所   | `apps/web/app/gamehelpers/nightreign/page.tsx:4`                        |
+| 記述       | `import { Table } from "./component/Table";`                            |
 | 実ファイル | `apps/web/app/gamehelpers/nightreign/component/table.tsx`（小文字 `t`） |
 
 Windows (NTFS) は既定でファイル名の大文字小文字を区別しないためローカルでは解決できますが、
@@ -47,10 +47,10 @@ Type error: Module '"next/types.js"' has no exported member 'ResolvingMetadata'.
 
 `package-lock.json` に Next が 2 つ記録されています。
 
-| 場所 | バージョン |
-|---|---|
+| 場所                         | バージョン  |
+| ---------------------------- | ----------- |
 | `node_modules/next` (ルート) | **14.2.35** |
-| `apps/web/node_modules/next` | **15.5.9** |
+| `apps/web/node_modules/next` | **15.5.9**  |
 
 `apps/web` 側の Next 15 が生成する型検証ファイル `.next/types/validator.ts` が
 `import ... from "next/types.js"` を行い、npm の hoisting によりモジュール解決がルートの
@@ -79,11 +79,11 @@ $ git log --oneline --all -- .github
 
 ### 移植したページ
 
-| ルート | 由来 | 状態 |
-|---|---|---|
-| `/` | v1 のトップページ | 移植済み（未移植ページへのリンクは削除） |
-| `/gamehelpers/shiren6` | 風来のシレン6 識別帳 | 移植済み・動作確認済み |
-| `/game/poppingStars` | Poppin' Stars（没） | 移植済み・動作確認済み（後述の既知問題あり） |
+| ルート                 | 由来                 | 状態                                         |
+| ---------------------- | -------------------- | -------------------------------------------- |
+| `/`                    | v1 のトップページ    | 移植済み（未移植ページへのリンクは削除）     |
+| `/gamehelpers/shiren6` | 風来のシレン6 識別帳 | 移植済み・動作確認済み                       |
+| `/game/poppingStars`   | Poppin' Stars（没）  | 移植済み・動作確認済み（後述の既知問題あり） |
 
 URL パスは v1 と同一に揃えています。
 
@@ -106,11 +106,11 @@ apps/web/
 
 ### 意図的に移植しなかったもの
 
-| 対象 | 理由 |
-|---|---|
-| `*.spec.ts`（3 ファイル） | vitest 未導入のため。導入すると検証対象が増えるので今回は見送り |
-| `libs/collections.ts` / `libs/format.ts` | 移植した 2 ページの依存グラフ上、到達しないため |
-| pokepoke / sf6 / nightreign / pokemon | 今回のスコープ外 |
+| 対象                                     | 理由                                                            |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| `*.spec.ts`（3 ファイル）                | vitest 未導入のため。導入すると検証対象が増えるので今回は見送り |
+| `libs/collections.ts` / `libs/format.ts` | 移植した 2 ページの依存グラフ上、到達しないため                 |
+| pokepoke / sf6 / nightreign / pokemon    | 今回のスコープ外                                                |
 
 ### 追加した依存
 
@@ -169,14 +169,14 @@ components/poppingStars/StarView.ts                         1件
 create-turbo の標準スクリプトが `eslint --max-warnings 0` のため、warning が 1 件でもあると
 exit code 1 になります。移植したコードから 22 件（**error は 0 件**）出ています。
 
-| 内訳 | 件数 |
-|---|---|
-| `@typescript-eslint/no-unused-vars` | 9 |
-| `@typescript-eslint/no-explicit-any` | 6 |
-| `@typescript-eslint/no-namespace` | 4 |
-| `react-hooks/exhaustive-deps` | 1 |
-| `prefer-const` | 1 |
-| `@repo/ui` 側（テンプレート由来） | 1 |
+| 内訳                                 | 件数 |
+| ------------------------------------ | ---- |
+| `@typescript-eslint/no-unused-vars`  | 9    |
+| `@typescript-eslint/no-explicit-any` | 6    |
+| `@typescript-eslint/no-namespace`    | 4    |
+| `react-hooks/exhaustive-deps`        | 1    |
+| `prefer-const`                       | 1    |
+| `@repo/ui` 側（テンプレート由来）    | 1    |
 
 **これは `next build` を落としません。** Vercel の既定ビルドは `turbo run build` のみで lint を
 実行しないため、デプロイには影響しません。対処方法は「コード側で潰す」「`--max-warnings` を緩める」の
@@ -193,13 +193,22 @@ Minified React error #418
 
 開発サーバー (`next dev`) では再現しません。**本番ビルド限定**です。
 
+**再現率:** 毎回出るわけではありません。同一ビルド・同一サーバーに対して繰り返し読み込んだ実測値です。
+
+| ページ                 | ハイドレーションエラー発生回数 |
+| ---------------------- | ------------------------------ |
+| `/game/poppingStars`   | **3 / 6 回**                   |
+| `/gamehelpers/shiren6` | 0 / 6 回                       |
+
+**約 50% の確率で発生する非決定的な事象**なので、1 回開いて出なくても「直った」とは判断できません。
+確認するときは複数回リロードしてください。
+
 **原因:** SSR された HTML を見ると、Emotion がスタイルを `<body>` 内へ直接注入しています。
 
-```html
-<body style="margin:0">
-  <div hidden=""><!--$--><!--/$--></div>
-  <style data-emotion="css 19ilyou">.css-19ilyou{position:fixed;top:0px;left:0px;z-index:-1;}</style>
-  <div class="css-19ilyou"><h1>Poppin' Stars（没）</h1>...</div>
+実際のレスポンスをそのまま貼ります（改行なしで注入されています）。
+
+```text
+<body style="margin:0"><div hidden=""><!--$--><!--/$--></div><style data-emotion="css 19ilyou">.css-19ilyou{position:fixed;top:0px;left:0px;z-index:-1;}</style><div class="css-19ilyou"><h1>Poppin' Stars（没）</h1>...
 ```
 
 クライアント側の React はこの `<style>` ノードの存在を想定していないため、ハイドレーション時に
@@ -251,22 +260,64 @@ export default function EmotionRegistry({
     />
   ));
 
-  return <CacheProvider value={cache}>{children}</CacheProvider>;
+  return (
+    <CacheProvider value={cache}>{children}</CacheProvider>
+  );
 }
 ```
 
 `app/layout.tsx` の `<body>` の中身をこれで包めば解消します。
 ただし今回は「素の状態でどこが壊れるか」を残すことを優先し、**適用していません**。
 
-### 3-5. Prettier の未整形ファイルが 15 件（未対処）
+### 3-5. 移植元コードが未整形だった（対処済み）
 
-`.prettierrc` は v1・v2 ともに `{ "printWidth": 60 }` で同一ですが、`prettier --check` を通すと
-移植したファイルのうち 15 件が「整形されていない」と報告されます。
-v1 側で使われていた Prettier のバージョンが古かったためと思われます（v1 ルートは `^2.5.1`）。
+`.prettierrc` は v1・v2 ともに `{ "printWidth": 60 }` で同一ですが、移植直後に
+`prettier --check` を通すと 15 ファイルが「整形されていない」と報告されました。
 
-**忠実コピーを優先して整形していません。** `pnpm format` を実行すれば解消しますが、
-差分が大きくなり「どこが v1 由来か」が追いにくくなるため見送りました。
-ビルド・型チェック・CI のいずれにも影響しません。
+**原因は Prettier のバージョン差ではなく、単に一度も整形されていなかったことです。**
+たとえば `libs/tuple.ts` は元がこうなっていました。
+
+```text
+export function tuple<T extends any[]>(...args: [...T]):T { ⏎
+  return args;
+}     ← ファイル末尾に改行なし
+```
+
+`:T` の前にスペースがなく、行末に余分な空白があり、末尾改行もありません。
+このファイルは Prettier 2 でも 3 でも同じ出力になるので、バージョン差では説明できません。
+
+**なぜ整形されていなかったか:**
+
+- **コミットフックが v1・v2 のどちらにも存在しません。**
+  `husky` / `lint-staged` / `simple-git-hooks` の依存も、`package.json` の `prepare` スクリプトも、
+  `.git/hooks` の実体も一切ありません
+- v1 には `.idea/prettier.xml` がコミットされており、WebStorm が Prettier を認識する設定
+  (`myConfigurationMode = AUTOMATIC`) は入っていました。ただし実際に走らせるための
+  **`myRunOnSave` / `myRunOnReformat` がどちらも記述されていない = 両方 OFF** です
+- 結果として Prettier は「設定はされているが自動実行されない」状態で、
+  手動で `npm run format` を叩いたときだけ整形されていました
+  （v1 の `bf86b3a prettier`、v2 の `3761f2d prettier` がその痕跡）
+
+**対処:** `pnpm format` を実行して整形しました（15 ファイル）。
+整形のみでロジックの変更はありません。
+
+**再発防止（未適用）:** コミットフックを入れるなら `lint-staged` + `husky` が定番です。
+
+```jsonc
+// package.json
+"scripts": { "prepare": "husky" },
+"lint-staged": { "*.{ts,tsx,md}": "prettier --write" }
+```
+
+```sh
+pnpm add -Dw husky lint-staged
+pnpm exec husky init
+echo "pnpm exec lint-staged" > .husky/pre-commit
+```
+
+WebStorm 側だけで済ませるなら、Settings → Languages & Frameworks → Prettier で
+**「Run on save」を ON** にすれば同等の効果があります（ただし個人の環境設定なので、
+`.idea/prettier.xml` をコミットして共有しない限りチーム全体には効きません）。
 
 ### 3-6. `engines.node` の不整合（対処済み）
 
@@ -287,15 +338,15 @@ Vercel はプロジェクト設定の Node バージョンを使うため即座�
 
 すべて Linux (Node 22.22.2 / pnpm 9.0.0) 上で実施。
 
-| 検証 | 結果 |
-|---|---|
-| `pnpm install --frozen-lockfile`（node_modules 削除後、Vercel と同条件） | ✅ 成功 |
-| `pnpm build` | ✅ 成功・4 ルート生成 |
-| `pnpm check-types` | ✅ 成功 |
-| `pnpm lint` | ❌ warning 22 件で失敗（error は 0 件、3-3 参照） |
-| `/` をブラウザで表示 | ✅ エラーなし |
-| `/gamehelpers/shiren6` をブラウザで表示 | ✅ 表 / ページング / カテゴリ切替すべて描画。Emotion のスタイルも適用 |
-| `/game/poppingStars` をブラウザで表示 | ⚠️ canvas 描画・ゲーム動作は正常。ハイドレーション警告あり（3-4 参照） |
+| 検証                                                                     | 結果                                                                              |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `pnpm install --frozen-lockfile`（node_modules 削除後、Vercel と同条件） | ✅ 成功                                                                           |
+| `pnpm build`                                                             | ✅ 成功・4 ルート生成                                                             |
+| `pnpm check-types`                                                       | ✅ 成功                                                                           |
+| `pnpm lint`                                                              | ❌ warning 22 件で失敗（error は 0 件、3-3 参照）                                 |
+| `/` をブラウザで表示                                                     | ✅ エラーなし                                                                     |
+| `/gamehelpers/shiren6` をブラウザで表示                                  | ✅ 表 / ページング / カテゴリ切替すべて描画。Emotion のスタイルも適用             |
+| `/game/poppingStars` をブラウザで表示                                    | ⚠️ canvas 描画・ゲーム動作は正常。約 50% の確率でハイドレーション警告（3-4 参照） |
 
 生成されたルート:
 
@@ -320,12 +371,17 @@ Vercel 上でのみ配信されるスクリプトを読みに行くもので、�
 - [ ] Vercel プロジェクトの作成と設定 → `docs/deploy-proposal.md` 参照
 - [ ] ドメインの設定（v1 とは別ドメインになるため要判断）
 
+### nikeeshi 本人が対応予定
+
+- [ ] **`apps/web/tsconfig.json` の `noUncheckedIndexedAccess: false` を削除して緩和を戻す（3-2）**
+      戻すと 15 箇所の型エラーが再び出るので、コード側を型安全に書き直すこととセットになります。
+      対象箇所は 3-2 の一覧を参照。
+
 ### 任意（このブランチのスコープ外）
 
 - [ ] `pnpm lint` の 22 warning をコード側で解消する（3-3）
 - [ ] Poppin' Stars のハイドレーション不一致を Emotion レジストリで解消する（3-4）
-- [ ] `noUncheckedIndexedAccess` を有効に戻し、15 箇所を型安全に書き直す（3-2）
-- [ ] `pnpm format` を実行して未整形 15 ファイルを整形する（3-5）
+- [ ] コミットフックを導入して整形忘れを防ぐ（3-5）
 - [ ] vitest を導入して `*.spec.ts` 3 ファイルを復帰させる
 - [ ] 残りのページ移植（pokepoke / sf6 / nightreign / pokemon）
 - [ ] GitHub Actions の CI 導入 → `docs/deploy-proposal.md` 参照
@@ -356,3 +412,7 @@ Vercel 上でのみ配信されるスクリプトを読みに行くもので、�
 4. **`.nvmrc` を作っていません。**
    v1 には `22.12.0` がありました。ローカルの Node を固定したい場合は追加してください
    （Vercel は `engines.node` を見るので、デプロイには不要です）。
+
+5. **移植したコードに `pnpm format` をかけました。**
+   整形のみでロジックは変えていませんが、v1 との diff を取るときは
+   「移植コミット」と「整形コミット」を分けてあるので、前者だけを見れば内容差分が確認できます。
