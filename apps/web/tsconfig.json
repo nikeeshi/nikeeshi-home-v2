@@ -5,7 +5,8 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "noUncheckedIndexedAccess": false
   },
   "include": [
     "**/*.ts",
